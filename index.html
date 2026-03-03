@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivation & Goal App - Nagmani</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    text-align:center;
+    color:white;
+    background: linear-gradient(-45deg,#ff512f,#dd2476,#00c6ff,#0072ff);
+    background-size:400% 400%;
+    animation:bg 10s infinite alternate;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+.container{ padding:20px; }
+
+input,button{
+    width:90%;
+    padding:8px;
+    margin:6px 0;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    background:black;
+    color:white;
+    font-weight:bold;
+}
+
+.section{
+    background:rgba(0,0,0,0.4);
+    padding:10px;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+#developer{
+    margin-top:20px;
+    font-weight:bold;
+    animation:colorChange 3s infinite;
+}
+
+@keyframes colorChange{
+    0%{color:red;}
+    25%{color:yellow;}
+    50%{color:cyan;}
+    75%{color:lime;}
+    100%{color:red;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🔥 Daily Motivation App</h2>
+
+<div class="section">
+<h3>Today's Motivation</h3>
+<p id="quote"></p>
+<button onclick="newQuote()">New Quote</button>
+</div>
+
+<div class="section">
+<h3>Goal Tracker</h3>
+<input type="text" id="goal" placeholder="Enter Your Goal">
+<input type="number" id="progress" placeholder="Progress %">
+<button onclick="saveGoal()">Save Goal</button>
+<p id="goalDisplay"></p>
+</div>
+
+<div class="section">
+<h3>Notes</h3>
+<input type="text" id="noteInput" placeholder="Write Note">
+<button onclick="addNote()">Save Note</button>
+<div id="notes"></div>
+</div>
+
+<div id="developer">
+✨ Developer By Nagmani-Yadav ✨
+</div>
+
+</div>
+
+<script>
+
+let quotes=[
+"Success starts with self-belief 💪",
+"Dream big, work hard 🔥",
+"Never give up 🚀",
+"Consistency is the key 📈",
+"Believe in yourself 🌟"
+];
+
+function newQuote(){
+    let random=Math.floor(Math.random()*quotes.length);
+    document.getElementById("quote").innerText=quotes[random];
+}
+newQuote();
+
+let savedGoal=localStorage.getItem("goalData");
+if(savedGoal){
+    document.getElementById("goalDisplay").innerText=savedGoal;
+}
+
+function saveGoal(){
+    let goal=document.getElementById("goal").value;
+    let progress=document.getElementById("progress").value;
+    let text="Goal: "+goal+" | Progress: "+progress+"%";
+    localStorage.setItem("goalData",text);
+    document.getElementById("goalDisplay").innerText=text;
+}
+
+let notesData=JSON.parse(localStorage.getItem("notes"))||[];
+
+function addNote(){
+    let note=document.getElementById("noteInput").value;
+    if(note==="")return;
+    notesData.unshift(note);
+    localStorage.setItem("notes",JSON.stringify(notesData));
+    showNotes();
+}
+
+function showNotes(){
+    let div=document.getElementById("notes");
+    div.innerHTML="";
+    notesData.forEach(n=>{
+        let p=document.createElement("p");
+        p.innerText=n;
+        div.appendChild(p);
+    });
+}
+
+showNotes();
+
+</script>
+
+</body>
+</html>
